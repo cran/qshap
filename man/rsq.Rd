@@ -64,6 +64,9 @@ returning a \code{qshap_result} object with better formatting and additional met
 The \code{qshap_result} object includes feature names, total R², sample counts,
 and provides enhanced \code{print()}, \code{summary()}, and \code{as.data.frame()}
 methods for easier analysis.
+Results have the single class \code{qshap_result}, which supplies print,
+summary, data-frame, plotting, and local-contribution methods. Use \code{local_rsq()}
+to extract labeled observation-level contributions when \code{local = TRUE}.
 }
 \details{
 The \code{local_rsq} matrix contains local contributions on the R-squared
