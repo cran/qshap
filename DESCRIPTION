@@ -1,12 +1,12 @@
 Package: qshap
 Type: Package
 Title: Fast Calculation of Feature Contributions in Boosting Trees
-Version: 3.0.0
-Date: 2026-11-19
+Version: 3.1.0
+Date: 2026-12-08
 Authors@R: c(
-    person("Steven", "He", role = "aut", email = "hess1@uci.edu"),
     person("Zhongli", "Jiang", role = c("aut", "cre"),
            email = "zhongli.jiang.stats@gmail.com"),
+    person("Steven", "He", role = "aut", email = "hess1@uci.edu"),
     person("Dabao", "Zhang", role = "aut", email = "zdb969@hs.uci.edu"))
 Description: Computes feature-specific R-squared (R2) contributions for
     boosting tree models using a Shapley-value-based decomposition of the
@@ -26,14 +26,15 @@ BugReports: https://github.com/catstats/Q-SHAP_R/issues
 Imports: Rcpp (>= 1.0.14), xgboost (>= 3.1.3.1), parallel, lightgbm,
         viridisLite, ggplot2, scales, jsonlite, methods, progress
 Suggests: shiny
+Enhances: catboost
 LinkingTo: Rcpp, RcppEigen
 Config/roxygen2/version: 8.1.0
 Encoding: UTF-8
 NeedsCompilation: yes
-Packaged: 2026-11-18 18:22:12 UTC; runneradmin
-Author: Steven He [aut],
-  Zhongli Jiang [aut, cre],
+Packaged: 2026-12-11 12:54:48 UTC; jiangzhongli
+Author: Zhongli Jiang [aut, cre],
+  Steven He [aut],
   Dabao Zhang [aut]
 Maintainer: Zhongli Jiang <zhongli.jiang.stats@gmail.com>
 Repository: CRAN
-Date/Publication: 2026-11-19 03:20:02 UTC
+Date/Publication: 2026-12-12 07:50:14 UTC

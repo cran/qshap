@@ -2,7 +2,7 @@
 % Please edit documentation in R/tree_explainer.R
 \name{rsq}
 \alias{rsq}
-\title{Calculate Feature-Specific R-Squared Values}
+\title{Calculate feature-specific R-squared values}
 \usage{
 rsq(
   explainer,
@@ -22,7 +22,8 @@ rsq(
 
 \item{x}{Feature matrix or data frame with n samples and p features}
 
-\item{y}{Response vector of length n}
+\item{y}{Response vector of length n. The selected rows must have a finite,
+positive total sum of squares about their mean.}
 
 \item{feature_names}{Character vector of feature names. If NULL, uses column names from x.}
 
@@ -31,16 +32,19 @@ squared-loss contributions in \code{loss} and their normalized
 contributions to the global R-squared decomposition in
 \code{local_rsq}.}
 
-\item{nsample}{Optional integer; number of samples to use (random subsample if less than nrow(x))}
+\item{nsample}{Optional integer from 2 to one less than the number of rows.
+Takes precedence over \code{nfrac}.}
 
 \item{sd_out}{Logical; if TRUE, returns standard deviations of R-squared estimates}
 
-\item{nfrac}{Optional numeric in (0,1); fraction of samples to use (alternative to nsample)}
+\item{nfrac}{Optional fraction strictly between 0 and 1. The number of
+selected rows is rounded down and must be at least two.}
 
 \item{random_state}{Integer seed for reproducible sampling}
 
 \item{ncore}{Number of cores for parallel processing. Use -1 for all available cores, 
-or a positive integer. Default is 1 (no parallelization)}
+or a positive integer. At most one worker is used per selected row.
+Default is 1 (no parallelization).}
 }
 \value{
 A \code{qshap_result} object containing:
@@ -48,7 +52,7 @@ A \code{qshap_result} object containing:
     \item \code{rsq}: Numeric vector of feature-specific R² values
     \item \code{feature_names}: Character vector of feature names
     \item \code{total_rsq}: Total R² (sum of feature-specific values)
-    \item \code{n_samples}: Number of samples
+    \item \code{n_samples}: Number of rows used after any sampling
     \item \code{n_features}: Number of features
     \item \code{loss}: Unchanged raw observation-level contributions to the
       change in squared loss (if \code{local=TRUE})
@@ -67,6 +71,7 @@ methods for easier analysis.
 Results have the single class \code{qshap_result}, which supplies print,
 summary, data-frame, plotting, and local-contribution methods. Use \code{local_rsq()}
 to extract labeled observation-level contributions when \code{local = TRUE}.
+Use \code{\link{feature_rsq}} for the named global contribution vector.
 }
 \details{
 The \code{local_rsq} matrix contains local contributions on the R-squared
